@@ -7,6 +7,7 @@ import Evolution from './components/Evolution'
 import Thread from './components/Thread'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import BuildCursor from './components/BuildCursor'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       >
         Skip to projects
       </a>
+      <BuildCursor />
       <Navigation />
       <main>
         <Hero />

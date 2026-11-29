@@ -1,10 +1,11 @@
 import React from 'react'
-import Reveal from './Reveal'
+import Blueprint from './Blueprint'
 
 // Section opener: a mono index line, then a large light headline.
 // Pass the headline as children so one word can carry the serif voice.
-const SectionHeading = ({ number, eyebrow, children, lede, className = '' }) => (
-  <Reveal className={`mb-16 lg:mb-20 ${className}`}>
+// Builds in like an editor object; `tag` names it on the wireframe.
+const SectionHeading = ({ number, eyebrow, children, lede, className = '', tag }) => (
+  <Blueprint className={`mb-16 lg:mb-20 ${className}`} tag={tag || `section / ${number}`}>
     <div className="label flex items-center gap-4 mb-6">
       <span className="text-varuna">{number}</span>
       <span className="h-px w-10 bg-rahu-border" aria-hidden="true" />
@@ -14,7 +15,7 @@ const SectionHeading = ({ number, eyebrow, children, lede, className = '' }) => 
       {children}
     </h2>
     {lede && <p className="mt-6 text-lg text-saturn max-w-2xl leading-relaxed">{lede}</p>}
-  </Reveal>
+  </Blueprint>
 )
 
 export default SectionHeading

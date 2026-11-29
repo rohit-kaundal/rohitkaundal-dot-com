@@ -1,17 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useReducedMotion, useScroll } from 'framer-motion'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
+import WorldRoute from './WorldRoute'
 import { phases, record } from '../data/evolution'
 
 /*
  * The evolution of a builder. On large screens a sticky stage on the left
- * shows the current phase as one oversized word, and the journey rail tracks
- * progress as each phase scrolls into the reading line.
+ * shows a level-select map of the career (WorldRoute): the marker follows
+ * scroll progress through the phases, and each checkpoint's gold item is the
+ * idea that phase carried forward. Under it, the current phase as one word.
  */
 
 const Evolution = () => {
   const [active, setActive] = useState(0)
   const refs = useRef([])
+  const listRef = useRef(null)
+  const reduce = useReducedMotion()
+  // 0 when the first phase reaches the reading line, 1 when the last one does.
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 0.5', 'end 0.9'] })
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -34,6 +41,7 @@ const Evolution = () => {
         <SectionHeading
           number="03"
           eyebrow="The evolution of a builder"
+          tag="map / career"
           lede="Not a résumé. Each phase built something, and each left behind one idea that carried into the next."
         >
           Software → Security → Systems → <span className="voice text-varuna">Intelligence.</span>
@@ -43,14 +51,9 @@ const Evolution = () => {
           {/* Sticky stage */}
           <div className="hidden lg:block lg:col-span-5">
             <div className="sticky top-28">
-              <ol className="flex gap-1.5 mb-10" aria-hidden="true">
-                {phases.map((p, i) => (
-                  <li
-                    key={p.id}
-                    className={`h-0.5 flex-1 transition-colors duration-500 ${i <= active ? 'bg-varuna' : 'bg-rahu-border'}`}
-                  />
-                ))}
-              </ol>
+              <div className="mb-10 -mx-2">
+                <WorldRoute phases={phases} active={active} progress={scrollYProgress} reduce={reduce} />
+              </div>
               <p className="font-mono text-sm text-saturn mb-2">{phase.years}</p>
               <p
                 key={phase.id}
@@ -65,7 +68,7 @@ const Evolution = () => {
           </div>
 
           {/* Phases */}
-          <ol className="lg:col-span-7 space-y-20 lg:space-y-32">
+          <ol ref={listRef} className="lg:col-span-7 space-y-20 lg:space-y-32">
             {phases.map((p, i) => (
               <li
                 key={p.id}

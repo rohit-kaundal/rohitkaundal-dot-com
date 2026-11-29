@@ -199,3 +199,20 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   [class*='animate-'] { animation: none !important; }
 }
+
+/*
+ * Blueprint layer: the construction grid of the editor. 24px cells (the hero
+ * build cursor snaps to the same grid) with a stronger line every fourth cell,
+ * faded toward the edges so it reads as a viewport, not wallpaper.
+ */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(63, 197, 201, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 197, 201, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(132, 148, 176, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(132, 148, 176, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 30%, transparent 85%);
+}

@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-Personal site of Rohit Kaundal, positioned as a **Cybersecurity & AI Builder** (founder of AIFortess). React SPA, dark "instrument lab" aesthetic: each project is shown as a working interactive model, not a card.
+Personal site of Rohit Kaundal, positioned as a **game builder with cybersecurity & AI depth** (founder of AIFortess; Fortess Files is the game that backs the claim). React SPA, dark "instrument lab" aesthetic animated like a game editor: sections draft as blueprints, then build. Each project is shown as a working interactive model, not a card.
 
 ### Tech Stack
 - React 19 + Vite, Tailwind CSS 3, Framer Motion (entrance/reveal only), Lucide icons
@@ -24,10 +24,13 @@ Personal site of Rohit Kaundal, positioned as a **Cybersecurity & AI Builder** (
   - `evolution.js`: career phases + credentials, sourced from the 2026 professional profile.
   - `site.js`: email, socials, PGP.
 - `src/components/`
-  - `Hero.jsx` + `HeroLattice.jsx`: 2D-canvas pseudo-3D lattice with a policy core; signals are allowed/escalated/blocked. Pauses offscreen, static frame under reduced motion. Project anchors are DOM links positioned per frame.
+  - `Hero.jsx` + `hero/`: the hero is an editor viewport. `HeroStage.jsx` shows a CSS blueprint grid, then lazy-loads `EditorScene.js` (Phaser, own chunk) which drafts guides, places the lattice node by node with a snapping build cursor, then plays signals (allowed/escalated/blocked) with spark bursts. `lattice.js` is the shared model. `HeroLattice.jsx` (plain canvas) is the fallback and the reduced-motion still frame. Project anchors are DOM links positioned per frame. Phaser is used in the hero only.
+  - `Blueprint.jsx`: the shared "unbuilt → built" reveal (wireframe box + corner ticks draw, then content fills). Use it instead of `Reveal` where a section should build in.
   - `Lab.jsx`: project chapters with alternating layouts; instruments in `components/instruments/`
     (`AssessorMap`, `VertiasGateway`, `HandlerSectors`, `HackerCamReel`). Each mirrors the real product's logic.
-  - `FieldNotes.jsx`, `Evolution.jsx` (sticky phase word), `Thread.jsx` (principles with evidence), `Contact.jsx`, `Navigation.jsx`, `Footer.jsx`, `Reveal.jsx`, `SectionHeading.jsx`
+  - `Lab.jsx` chapters open with `LevelLoad.jsx` ("Loading 03 · …"), and each instrument sits in a Blueprint viewport with an `Inspector.jsx` panel whose values come only from `projects.js`.
+  - `FieldNotes.jsx` (build-log console, titles type in), `Evolution.jsx` (sticky stage with `WorldRoute.jsx`: a level-select map whose marker follows scroll, with gold "carried forward" items), `Thread.jsx` (principles snap in as rules R.01…), `Contact.jsx` (Design → Build → Defend → Ship pipeline), `Navigation.jsx` (editor toolbar, active section selected), `BuildCursor.jsx` (grid-snap crosshair, fine pointers only), `Footer.jsx`, `Reveal.jsx`, `SectionHeading.jsx` (builds in via Blueprint)
+  - Motion rules: every reveal fires once, no scroll-jacking, no sound; under reduced motion everything renders already built.
 - `public/builds/hackercam/`: real frames from the HackerCamFilter repo docs.
 
 ### Colour tokens (tailwind.config.js)
