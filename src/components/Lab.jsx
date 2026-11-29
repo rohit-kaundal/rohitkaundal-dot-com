@@ -1,6 +1,9 @@
 import React from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
+import Blueprint from './Blueprint'
+import LevelLoad from './LevelLoad'
+import Inspector from './Inspector'
 import AssessorMap from './instruments/AssessorMap'
 import VertiasGateway from './instruments/VertiasGateway'
 import HandlerSectors from './instruments/HandlerSectors'
@@ -94,19 +97,23 @@ const Chapter = ({ id, flip = false }) => {
   const Instrument = INSTRUMENTS[id]
   return (
     <article id={id} className="scroll-mt-24 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <LevelLoad index={project.index} name={project.name} />
       <Reveal className={`lg:col-span-5 ${flip ? 'lg:order-2' : ''}`}>
         <Facts project={project} />
       </Reveal>
-      <Reveal className={`lg:col-span-7 ${flip ? 'lg:order-1' : ''}`} delay={0.08}>
+      <Blueprint className={`lg:col-span-7 ${flip ? 'lg:order-1' : ''}`} delay={0.08} tag={`viewport / ${id}`}>
         <Instrument />
-        <p className="mt-3 text-xs text-saturn-dim">
-          {id === 'vertias'
-            ? 'Interactive simulation of the v1 design. Hashes are computed in your browser.'
-            : id === 'fortess'
-              ? 'The Floor 1 defense lab, with the same attack suite as the game.'
-              : 'Interactive model of the real product. Sample data only.'}
-        </p>
-      </Reveal>
+        <div className="mt-4 grid sm:grid-cols-[1fr_15rem] gap-4 items-start">
+          <p className="text-xs text-saturn-dim">
+            {id === 'vertias'
+              ? 'Interactive simulation of the v1 design. Hashes are computed in your browser.'
+              : id === 'fortess'
+                ? 'The Floor 1 defense lab, with the same attack suite as the game.'
+                : 'Interactive model of the real product. Sample data only.'}
+          </p>
+          <Inspector project={project} />
+        </div>
+      </Blueprint>
     </article>
   )
 }
@@ -147,16 +154,20 @@ const Lab = () => {
 
           {/* Hacker Cam breaks the rhythm: the frames get the full width. */}
           <article id="hackercam" className="scroll-mt-24">
-            <Reveal>
+            <div className="mb-10">
+              <LevelLoad index={hackercam.index} name={hackercam.name} />
+            </div>
+            <Blueprint tag="viewport / hackercam">
               <HackerCamReel />
               <p className="mt-3 text-xs text-saturn-dim">Real frames from the app. Pick an effect or play the intro.</p>
-            </Reveal>
+            </Blueprint>
             <div className="mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16">
               <Reveal className="lg:col-span-7">
                 <Facts project={hackercam} compact />
               </Reveal>
-              <Reveal className="lg:col-span-5 lg:pt-28" delay={0.08}>
+              <Reveal className="lg:col-span-5 lg:pt-28 space-y-8" delay={0.08}>
                 <Capabilities project={hackercam} />
+                <Inspector project={hackercam} />
               </Reveal>
             </div>
           </article>

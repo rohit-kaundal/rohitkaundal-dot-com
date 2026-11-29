@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import HeroLattice from './HeroLattice'
+import HeroStage from './hero/HeroStage'
 import { AIFORTESS_URL } from '../data/site'
 
 // Where each project sits on the lattice's shell (x right, y up, z toward you).
@@ -37,7 +37,7 @@ const Hero = () => {
   return (
     <section id="home" className="relative min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0 lg:left-[30%] opacity-70 lg:opacity-100">
-        <HeroLattice anchors={ANCHORS} />
+        <HeroStage anchors={ANCHORS} />
       </div>
       <div className="hero-veil pointer-events-none absolute inset-0" />
 
@@ -45,7 +45,7 @@ const Hero = () => {
         <div className="max-w-2xl pointer-events-auto">
           <MotionP className="label flex items-center gap-3 mb-8" {...enter(0)}>
             <span className="text-varuna"><span className="pulse-dot" /></span>
-            Rohit Kaundal · Cybersecurity &amp; AI Builder
+            Rohit Kaundal · Game builder · Cybersecurity &amp; AI
           </MotionP>
 
           <MotionH1
@@ -62,7 +62,8 @@ const Hero = () => {
           <MotionP className="text-lg lg:text-xl text-veil/80 leading-relaxed max-w-xl mb-6" {...enter(0.16)}>
             Developer first, then fifteen years on both sides of the attack:
             penetration testing, forensics, cybercrime investigation, DevSecOps
-            and the SOC. Now I build AI governance and agent security systems.
+            and the SOC. Now I build AI governance and agent security systems,
+            and games that teach AI security by letting you break it first.
           </MotionP>
 
           <MotionP className="text-base text-saturn mb-10" {...enter(0.2)}>

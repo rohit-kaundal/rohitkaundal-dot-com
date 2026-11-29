@@ -1,4 +1,15 @@
 import React, { useEffect, useRef } from 'react'
+import {
+  RGB,
+  MEMBRANE,
+  buildModel,
+  project as projectPoint,
+  newPoint,
+  spawnPacket,
+  packetPoint,
+  stepPackets as advancePackets,
+  outcomeKey,
+} from './lattice'
 
 /*
  * The Lattice.
@@ -8,73 +19,11 @@ import React, { useEffect, useRef } from 'react'
  * allowed (aqua, passes through), escalated (amber, held for review) or
  * blocked (red, sent back). It is the thing I build, drawn as a living system.
  *
- * Plain 2D canvas with a small perspective projection: no 3D library, a few
- * hundred lines per frame, paused whenever the hero is off screen or the tab
- * is hidden, and a single static frame for reduced-motion users.
+ * This is the plain 2D-canvas edition. It is the fallback when the Phaser
+ * editor scene (EditorScene.js) cannot load, and the single static frame shown
+ * to reduced-motion users. Paused whenever the hero is off screen or the tab
+ * is hidden.
  */
-
-const RGB = {
-  node: '132,148,176',
-  aqua: '63,197,201',
-  amber: '232,163,61',
-  red: '229,72,77',
-  veil: '231,235,242',
-}
-
-const SHELL_COUNT = 170
-const CORE_COUNT = 34
-const MEMBRANE = 0.34
-const CAMERA = 3.4
-
-// Deterministic randomness so the lattice has the same shape on every visit.
-function mulberry32(seed) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function fibonacciSphere(count, radius, jitter, rand) {
-  const points = []
-  const golden = Math.PI * (3 - Math.sqrt(5))
-  for (let i = 0; i < count; i++) {
-    const y = 1 - (i / (count - 1)) * 2
-    const r = Math.sqrt(1 - y * y)
-    const theta = golden * i
-    const rad = radius * (1 - jitter + rand() * jitter)
-    points.push([Math.cos(theta) * r * rad, y * rad, Math.sin(theta) * r * rad])
-  }
-  return points
-}
-
-function nearestEdges(points, k) {
-  const edges = new Set()
-  for (let i = 0; i < points.length; i++) {
-    const d = []
-    for (let j = 0; j < points.length; j++) {
-      if (i === j) continue
-      const dx = points[i][0] - points[j][0]
-      const dy = points[i][1] - points[j][1]
-      const dz = points[i][2] - points[j][2]
-      d.push([dx * dx + dy * dy + dz * dz, j])
-    }
-    d.sort((a, b) => a[0] - b[0])
-    for (let n = 0; n < k; n++) {
-      const j = d[n][1]
-      edges.add(i < j ? `${i}-${j}` : `${j}-${i}`)
-    }
-  }
-  return [...edges].map((e) => e.split('-').map(Number))
-}
-
-function normalise([x, y, z], r = 1) {
-  const len = Math.hypot(x, y, z)
-  return [(x / len) * r, (y / len) * r, (z / len) * r]
-}
 
 const HeroLattice = ({ anchors = [] }) => {
   const wrapRef = useRef(null)
@@ -87,17 +36,8 @@ const HeroLattice = ({ anchors = [] }) => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const rand = mulberry32(1509)
-
-    // Model: shell nodes, then the anchor nodes (the projects) appended so
-    // they wire into the lattice like any other system.
-    const shell = fibonacciSphere(SHELL_COUNT, 1, 0.16, rand)
-    const anchorPoints = anchors.map((a) => normalise(a.position, 1.04))
-    const nodes = [...shell, ...anchorPoints]
-    const anchorStart = shell.length
-    const edges = nearestEdges(nodes, 3)
-    const core = fibonacciSphere(CORE_COUNT, 0.17, 0.25, rand)
-    const coreEdges = nearestEdges(core, 2)
+    const model = buildModel(anchors)
+    const { anchorPoints, nodes, anchorStart, edges, core, coreEdges } = model
 
     let width = 0
     let height = 0
@@ -139,60 +79,27 @@ const HeroLattice = ({ anchors = [] }) => {
     let pitch = -0.2
     let spin = 0
 
+    const view = { yaw: 0, pitch: 0, cx: 0, cy: 0, scale: 1 }
     const project = (p, out) => {
-      const cosY = Math.cos(yaw)
-      const sinY = Math.sin(yaw)
-      const cosP = Math.cos(pitch)
-      const sinP = Math.sin(pitch)
-      const x1 = p[0] * cosY + p[2] * sinY
-      const z1 = -p[0] * sinY + p[2] * cosY
-      const y2 = p[1] * cosP - z1 * sinP
-      const z2 = p[1] * sinP + z1 * cosP
-      const f = CAMERA / (CAMERA - z2)
-      out.x = cx + x1 * f * scale
-      out.y = cy - y2 * f * scale
-      out.z = z2
-      out.f = f
-      out.depth = (z2 + 1.1) / 2.2
-      return out
+      view.yaw = yaw
+      view.pitch = pitch
+      view.cx = cx
+      view.cy = cy
+      view.scale = scale
+      return projectPoint(p, view, out)
     }
 
-    const projected = nodes.map(() => ({ x: 0, y: 0, z: 0, f: 1, depth: 0 }))
-    const coreProjected = core.map(() => ({ x: 0, y: 0, z: 0, f: 1, depth: 0 }))
-    const tmp = { x: 0, y: 0, z: 0, f: 1, depth: 0 }
-    const tmp2 = { x: 0, y: 0, z: 0, f: 1, depth: 0 }
+    const projected = nodes.map(newPoint)
+    const coreProjected = core.map(newPoint)
+    const tmp = newPoint()
+    const tmp2 = newPoint()
 
     // Signals: travel from a shell node toward the core, decided at the membrane.
     const packets = []
     let spawnClock = 0
-    const spawn = () => {
-      const from = Math.floor(rand() * shell.length)
-      const len = Math.hypot(...shell[from])
-      const roll = rand()
-      packets.push({
-        from,
-        t: 0,
-        speed: 0.16 + rand() * 0.12,
-        gate: 1 - MEMBRANE / len,
-        outcome: roll < 0.68 ? 'allow' : roll < 0.88 ? 'escalate' : 'block',
-        phase: 'inbound',
-        hold: 0,
-        fade: 1,
-      })
-    }
-
-    const colorFor = (p) => {
-      if (p.phase === 'inbound') return RGB.veil
-      if (p.outcome === 'allow') return RGB.aqua
-      if (p.outcome === 'escalate') return RGB.amber
-      return RGB.red
-    }
-
-    const pointAt = (p, t) => {
-      const s = shell[p.from]
-      const k = 1 - t
-      return [s[0] * k, s[1] * k, s[2] * k]
-    }
+    const spawn = () => packets.push(spawnPacket(model))
+    const colorFor = (p) => RGB[outcomeKey(p)]
+    const pointAt = (p, t) => packetPoint(model, p, t)
 
     const stepPackets = (dt) => {
       spawnClock += dt
@@ -200,26 +107,7 @@ const HeroLattice = ({ anchors = [] }) => {
         spawnClock = 0
         spawn()
       }
-      for (let i = packets.length - 1; i >= 0; i--) {
-        const p = packets[i]
-        if (p.phase === 'inbound') {
-          p.t += p.speed * dt
-          if (p.t >= p.gate) {
-            p.t = p.gate
-            p.phase = p.outcome === 'escalate' ? 'held' : p.outcome === 'block' ? 'returning' : 'through'
-          }
-        } else if (p.phase === 'through') {
-          p.t += p.speed * dt * 0.8
-          if (p.t >= 1) p.fade -= dt * 3
-        } else if (p.phase === 'held') {
-          p.hold += dt
-          if (p.hold > 1.6) p.fade -= dt * 1.5
-        } else if (p.phase === 'returning') {
-          p.t -= p.speed * dt * 1.4
-          p.fade -= dt * 0.9
-        }
-        if (p.fade <= 0 || p.t < 0) packets.splice(i, 1)
-      }
+      advancePackets(packets, dt)
     }
 
     const draw = (time) => {
