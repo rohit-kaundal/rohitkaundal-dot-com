@@ -13,6 +13,13 @@
  *             moments only. Never decorative.
  *   signal    Instrument amber: live status, "escalated", work in progress.
  *   alarm     Instrument red: "blocked", non-compliant. Status labels only.
+ *
+ * The games world (/games, World 02) has its own light: the dhuni fire at
+ * night on the cremation ground in Aghori: The Path Beyond.
+ *   ash.*     Night ground, warm black. Backgrounds of the games world.
+ *   ember.*   Firelight. Primary accent of the games world.
+ *   bone      Ash-white text in the games world.
+ *   river     The river in Smashan Bhoomi. Cool counter-accent, sparingly.
  */
 export default {
   content: [
@@ -42,6 +49,19 @@ export default {
         signal: '#E8A33D',
         alarm: '#E5484D',
         veil: '#E7EBF2',
+        ash: {
+          void: '#0B0907',
+          deep: '#14100C',
+          raise: '#1C1611',
+          border: '#2C231B',
+        },
+        ember: {
+          DEFAULT: '#E8823A',
+          bright: '#F5A766',
+          deep: '#9A4A1C',
+        },
+        bone: '#EDE4D3',
+        river: '#4E9AA6',
       },
       fontFamily: {
         sans: ['Space Grotesk', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],

@@ -11,37 +11,45 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-Personal site of Rohit Kaundal, positioned as a **game builder with cybersecurity & AI depth** (founder of AIFortess; Fortess Files is the game that backs the claim). React SPA, dark "instrument lab" aesthetic animated like a game editor: sections draft as blueprints, then build. Each project is shown as a working interactive model, not a card.
+Personal site of Rohit Kaundal, positioned as an **Independent Technology Builder** across two equal worlds: **cybersecurity & AI security** (World 01, founder of AIFortess, maker of Fortess Files) and **indie game development** (World 02, Aghori: The Path Beyond). AI, automation and experimentation connect them. React SPA, three pages.
 
 ### Tech Stack
 - React 19 + Vite, Tailwind CSS 3, Framer Motion (entrance/reveal only), Lucide icons
-- Fonts: Space Grotesk (text), JetBrains Mono (`.label` metadata register), Instrument Serif italic (`.voice`, one emphasis word per headline)
+- Fonts: Space Grotesk (text), JetBrains Mono (`.label` / `.rune` metadata register), Instrument Serif (`.voice`, one italic word per headline in the lab world; full serif headlines in the games world)
+
+### Routing
+- `src/router.jsx`: a tiny history router (`RouterProvider`, `usePath`, `<Link to>`). `to` accepts `/games`, `/#contact` or `#log`; hashes scroll once the (lazy) page has mounted.
+- `src/App.jsx` maps `/` → `pages/Home`, `/security` → `pages/Security`, `/games` → `pages/Games` (the latter two are lazy chunks).
+- `vercel.json` rewrites extensionless paths to `index.html`, so deep links work on Vercel.
 
 ### Structure
 - `src/data/` holds every fact the site states. Edit content here, not in components.
-  - `projects.js`: the four builds. `repo.public: false` renders "Source · private" instead of a link.
-  - `lab.js`: Field Notes log entries (instructions at the top of the file).
+  - `projects.js`: the security-side builds (Assessor, Vertias, Fortess Files, Handler, Hacker Cam). `repo.public: false` renders "Source · private". Fortess Files also carries `topics` and `frameworks`.
+  - `games.js`: Aghori facts, lore, moves, element chart, bestiary, sprites, progress and prototypes. Source of truth is the game repo (`~/Work/Projects/MISC/aghori-the-path-beyond`: README, PROJECT_STATUS.md, data/*.tres). Never mark something done that PROJECT_STATUS.md doesn't.
+  - `lab.js`: the Builder's Log. `category` (security · games · ai · independent) + `kind` (shipped, lesson, decision, release, failed, milestone). Instructions at the top of the file.
   - `evolution.js`: career phases + credentials, sourced from the 2026 professional profile.
   - `site.js`: email, socials, PGP.
-- `src/components/`
-  - `Hero.jsx` + `hero/`: the hero is an editor viewport. `HeroStage.jsx` shows a CSS blueprint grid, then lazy-loads `EditorScene.js` (Phaser, own chunk) which drafts guides, places the lattice node by node with a snapping build cursor, then plays signals (allowed/escalated/blocked) with spark bursts. `lattice.js` is the shared model. `HeroLattice.jsx` (plain canvas) is the fallback and the reduced-motion still frame. Project anchors are DOM links positioned per frame. Phaser is used in the hero only.
-  - `Blueprint.jsx`: the shared "unbuilt → built" reveal (wireframe box + corner ticks draw, then content fills). Use it instead of `Reveal` where a section should build in.
-  - `Lab.jsx`: project chapters with alternating layouts; instruments in `components/instruments/`
-    (`AssessorMap`, `VertiasGateway`, `HandlerSectors`, `HackerCamReel`). Each mirrors the real product's logic.
-  - `Lab.jsx` chapters open with `LevelLoad.jsx` ("Loading 03 · …"), and each instrument sits in a Blueprint viewport with an `Inspector.jsx` panel whose values come only from `projects.js`.
-  - `FieldNotes.jsx` (build-log console, titles type in), `Evolution.jsx` (sticky stage with `WorldRoute.jsx`: a level-select map whose marker follows scroll, with gold "carried forward" items), `Thread.jsx` (principles snap in as rules R.01…), `Contact.jsx` (Design → Build → Defend → Ship pipeline), `Navigation.jsx` (editor toolbar, active section selected), `BuildCursor.jsx` (grid-snap crosshair, fine pointers only), `Footer.jsx`, `Reveal.jsx`, `SectionHeading.jsx` (builds in via Blueprint)
-  - Motion rules: every reveal fires once, no scroll-jacking, no sound; under reduced motion everything renders already built.
-- `public/builds/hackercam/`: real frames from the HackerCamFilter repo docs.
+- `src/pages/`
+  - `Home.jsx`: `home/HomeHero` (two-worlds isometric board), `home/Worlds` (World 01 and 02 panels, equal weight), `home/NowBuilding`, `home/BuildersLog`, `home/About`, `Contact`.
+  - `Security.jsx`: `SecurityHero` (the Phaser lattice editor in `hero/`, Phaser only here), AIFortess, products (Fortess Files feature + `Lab.jsx` `Chapter`s), security engineering, experiments (OSS, Handler, `HackerCamChapter`), `Evolution`, `Thread`.
+  - `Games.jsx`: hero, Aghori + teaser, world, characters (`games/SpriteStrip`, `games/Bestiary`), combat + element chart, progress, expandable prototypes.
+- `src/components/home/worldsScene.js`: plain canvas 2D. West of the seam is the Smashan Bhoomi courtyard drawn with the game's v0.1 tiles/sprites (pivots from the game's ASSET_MANIFEST.md); east is a wireframe policy lattice with allowed/escalated/blocked signals; seam tiles rebuild. Pauses off-screen; still frame under reduced motion.
+- Lab-world components: `Blueprint.jsx` (unbuilt → built reveal), `LevelLoad.jsx`, `Inspector.jsx` (values only from `projects.js`), instruments in `components/instruments/`, `Navigation.jsx` (editor toolbar; ember accents on /games), `BuildCursor.jsx` (not shown on /games).
+- `public/builds/hackercam/`: real frames from the HackerCamFilter repo. `public/builds/aghori/`: real game art (`v01/` code-generated set, `v11/` current painted set) and the teaser video.
+- Motion rules: every reveal fires once, no scroll-jacking, no sound, video never autoplays; under reduced motion everything renders already built.
 
 ### Colour tokens (tailwind.config.js)
-`rahu.*` backgrounds, `varuna` aquamarine (primary / "allowed"), `saturn` secondary text, `veil` primary text, `signal` amber ("escalated", in-progress), `alarm` red ("blocked", status labels only), `dharma` gold (one "carried forward" idea per career phase).
+Lab world: `rahu.*` backgrounds, `varuna` aquamarine (primary / "allowed"), `saturn` secondary text, `veil` primary text, `signal` amber ("escalated", in-progress), `alarm` red ("blocked", status labels only), `dharma` gold (carried-forward ideas).
+Games world: `ash.*` warm-black backgrounds, `ember` firelight accent, `bone` text, `river` sparing cool accent. Surfaces use `.hearth` (not `.panel`), labels `.rune` (not `.label`), and no Blueprint wireframes.
 
 ### Content rules
-- Builder and founder first. Consulting/advisory only as supporting background.
-- Never invent features, users, metrics, testimonials or experiments. Every claim must trace to a repo, the profile PDF, or a live site.
-- Vertias AI is pre-launch: describe it as in build (UI prototype + v1 design done, launch by Feb 2027).
-- Field Notes logs only things that happened; empty categories show a reserved empty state.
-- Contact is email-first: rohit@aifortess.com. No Calendly, no sales offers.
+- Both worlds get equal weight. Builder first; never read like a consulting/services page. No pricing, no Calendly, no sales offers.
+- Never invent features, users, metrics, testimonials, release dates or experiments. Every claim must trace to a repo, the profile PDF, a live site, or the owner's own brief.
+- Fortess Files is played at https://fortessfiles.app (info page: https://aifortess.com/fortess-files).
+- Vertias AI is pre-launch: in build (UI prototype + v1 design done, launch by Feb 2027).
+- Aghori: in development, no release date. Keep the disclaimer that it is fiction, not a claim about authentic Aghori practice. Don't describe the v1.1 art as hand-drawn.
+- The Builder's Log logs only things that happened; empty categories show a reserved empty state.
+- Contact is email-first: rohit@aifortess.com.
 - Do not showcase the website's own tech stack on the site.
 
 ### Lint note

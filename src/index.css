@@ -192,6 +192,15 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Home hero: the board sits further right, so the veil stops sooner. */
+@media (min-width: 1024px) {
+  .hero-veil--narrow {
+    background:
+      linear-gradient(90deg, rgba(5, 7, 12, 0.92) 0%, rgba(5, 7, 12, 0.7) 32%, rgba(5, 7, 12, 0) 52%),
+      linear-gradient(0deg, rgba(5, 7, 12, 1) 0%, rgba(5, 7, 12, 0) 18%);
+  }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -215,4 +224,109 @@ h1, h2, h3, h4 {
   background-position: -1px -1px;
   -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 30%, transparent 85%);
   mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 30%, transparent 85%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sprite strips (games world). Frame stepping is set inline per strip. */
+.sprite-strip {
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation-name: sprite-play;
+  animation-iteration-count: infinite;
+}
+@keyframes sprite-play {
+  to { background-position: var(--strip) 0; }
+}
+
+/* World 02 vignette: the Aghori crosses the ground, embers rise. */
+.walk-across {
+  animation: walk-across 9s linear infinite;
+}
+@keyframes walk-across {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(calc(var(--lane, 600px) + 20px)); }
+}
+.ember-rise {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #f5a766;
+  border-radius: 1px;
+  opacity: 0;
+  animation: ember-rise 3.6s ease-out infinite;
+}
+@keyframes ember-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate(var(--dx, 10px), -110px); opacity: 0; }
+}
+
+/* World 01 vignette: signals cross a policy gate. */
+.lane-dot {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  box-shadow: 0 0 10px currentColor;
+  background: currentColor;
+}
+.lane-allow { color: var(--varuna); animation: lane-allow 4.2s linear infinite; }
+.lane-hold { color: var(--varuna); animation: lane-hold 5.6s linear infinite; }
+.lane-block { color: var(--varuna); animation: lane-block 3.8s linear infinite; }
+@keyframes lane-allow {
+  from { left: 0; } to { left: calc(100% - 6px); }
+}
+@keyframes lane-hold {
+  0% { left: 0; }
+  35% { left: calc(50% - 3px); color: var(--varuna); }
+  37% { color: var(--signal); }
+  70% { left: calc(50% - 3px); color: var(--signal); }
+  100% { left: calc(100% - 6px); color: var(--signal); }
+}
+@keyframes lane-block {
+  0% { left: 0; opacity: 1; }
+  50% { left: calc(50% - 3px); color: var(--varuna); opacity: 1; transform: scale(1); }
+  53% { color: var(--alarm); transform: scale(2.2); opacity: 1; }
+  62% { left: calc(50% - 3px); color: var(--alarm); transform: scale(0.4); opacity: 0; }
+  100% { left: calc(50% - 3px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-strip, .walk-across, .ember-rise, .lane-dot { animation: none !important; }
+  .ember-rise { opacity: 0.5; }
+  .walk-across { transform: translateX(calc(var(--lane, 600px) * 0.3)); }
+  .lane-hold { left: calc(50% - 3px); color: var(--signal); }
+  .lane-allow { left: 75%; }
+  .lane-block { left: calc(50% - 3px); color: var(--alarm); }
+}
+
+/* Games world surfaces: warm hairline panels with ember registration ticks. */
+@layer components {
+  .hearth {
+    position: relative;
+    background: linear-gradient(180deg, rgba(28, 22, 17, 0.8), rgba(14, 11, 8, 0.8));
+    border: 1px solid #2c231b;
+  }
+  .hearth::before,
+  .hearth::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-color: rgba(232, 130, 58, 0.6);
+    pointer-events: none;
+  }
+  .hearth::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+  .hearth::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+  .rune {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: #b59a7e;
+  }
 }
