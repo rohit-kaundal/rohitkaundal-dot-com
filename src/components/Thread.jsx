@@ -79,7 +79,7 @@ const Thread = () => {
   return (
   <section id="thread" className="relative px-6 lg:px-10 py-28 lg:py-40 border-t border-rahu-border">
     <div className="max-w-7xl mx-auto">
-      <SectionHeading number="04" eyebrow="The thread" tag="ruleset / thread">
+      <SectionHeading number="06" eyebrow="The thread" tag="ruleset / thread">
         What carries across <span className="voice text-varuna">everything</span> I build.
       </SectionHeading>
 

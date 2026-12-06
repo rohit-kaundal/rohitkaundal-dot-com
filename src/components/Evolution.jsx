@@ -36,10 +36,10 @@ const Evolution = () => {
   const phase = phases[active]
 
   return (
-    <section id="evolution" className="relative px-6 lg:px-10 py-28 lg:py-40 border-t border-rahu-border">
+    <section id="background" className="relative px-6 lg:px-10 py-28 lg:py-40 border-t border-rahu-border">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          number="03"
+          number="05"
           eyebrow="The evolution of a builder"
           tag="map / career"
           lede="Not a résumé. Each phase built something, and each left behind one idea that carried into the next."

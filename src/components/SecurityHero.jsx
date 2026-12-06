@@ -23,7 +23,7 @@ const LEGEND = [
   ['bg-alarm', 'blocked'],
 ]
 
-const Hero = () => {
+const SecurityHero = () => {
   const reduce = useReducedMotion()
   const enter = (delay) =>
     reduce
@@ -35,7 +35,7 @@ const Hero = () => {
         }
 
   return (
-    <section id="home" className="relative min-h-[100svh] overflow-hidden">
+    <section id="top" className="relative min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0 lg:left-[30%] opacity-70 lg:opacity-100">
         <HeroStage anchors={ANCHORS} />
       </div>
@@ -45,29 +45,26 @@ const Hero = () => {
         <div className="max-w-2xl pointer-events-auto">
           <MotionP className="label flex items-center gap-3 mb-8" {...enter(0)}>
             <span className="text-varuna"><span className="pulse-dot" /></span>
-            Rohit Kaundal · Game builder · Cybersecurity &amp; AI
+            World 01 · Cybersecurity &amp; AI security
           </MotionP>
 
           <MotionH1
-            className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.6rem] font-light text-veil mb-8"
+            className="text-[2.5rem] leading-[1.06] sm:text-6xl lg:text-[4.3rem] font-light text-veil mb-8"
             {...enter(0.08)}
           >
-            I build systems,
-            <br />
-            break them,
-            <br />
-            and make them <span className="voice text-varuna">smarter.</span>
+            Building technology that makes security more{' '}
+            <span className="voice text-varuna">intelligent.</span>
           </MotionH1>
 
           <MotionP className="text-lg lg:text-xl text-veil/80 leading-relaxed max-w-xl mb-6" {...enter(0.16)}>
-            Developer first, then fifteen years on both sides of the attack:
-            penetration testing, forensics, cybercrime investigation, DevSecOps
-            and the SOC. Now I build AI governance and agent security systems,
-            and games that teach AI security by letting you break it first.
+            My security lab. Products I&apos;m building, a game that teaches AI
+            security by letting you break it first, and the tools and experiments
+            in between. Developer first, then fifteen years on both sides of the
+            attack.
           </MotionP>
 
           <MotionP className="text-base text-saturn mb-10" {...enter(0.2)}>
-            Founder of{' '}
+            Most of it ships through{' '}
             <a
               href={AIFORTESS_URL}
               target="_blank"
@@ -76,19 +73,19 @@ const Hero = () => {
             >
               AIFortess
             </a>
-            , building AI-driven security and trust infrastructure from Dubai.
+            , the company I founded in Dubai.
           </MotionP>
 
           <MotionDiv className="flex flex-wrap items-center gap-x-8 gap-y-4" {...enter(0.26)}>
             <a
-              href="#lab"
+              href="#aifortess"
               className="group inline-flex items-center gap-3 px-6 py-3 bg-varuna text-rahu-void font-medium hover:bg-varuna-bright transition-colors duration-200"
             >
               Enter the lab
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
             </a>
-            <a href="#evolution" className="link-arrow">
-              How I got here <span aria-hidden="true">→</span>
+            <a href="#engineering" className="link-arrow">
+              What I work on <span aria-hidden="true">→</span>
             </a>
           </MotionDiv>
         </div>
@@ -115,4 +112,4 @@ const Hero = () => {
   )
 }
 
-export default Hero
+export default SecurityHero

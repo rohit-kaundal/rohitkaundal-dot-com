@@ -61,15 +61,15 @@ export const projects = [
     index: '03',
     name: 'Fortess Files',
     kind: 'Product · AI security education',
-    status: { label: 'Live · 5 floors', tone: 'live' },
+    status: { label: 'Live · 17 incidents', tone: 'live' },
     oneLiner:
       'A 2D game that teaches AI security by making you break an AI system first, then defend it.',
     problem:
       'AI security is mostly taught with slides and checklists. Attacks like prompt injection or data poisoning only really click once you have pulled one off yourself, and there was nowhere safe to do that.',
     what:
-      'You start as a new analyst at AIFortess Labs, a fictional company having a very bad week. Each floor of its office is an incident: walk the floor, interview the staff and collect clues, reproduce the attack in a hands-on mini-game, then pick defenses and replay real attacks against them. A debrief and quiz close each floor.',
+      'You start as a new analyst at AIFortess Labs, a fictional company having a very bad week. Each floor of its office is an incident: walk the floor, interview the staff and collect clues, reproduce the attack in a hands-on mini-game, then pick defenses and replay real attacks against them. The Security Tower climbs ten floors of chatbots, assistants, agents and models; the Compliance Wing adds seven where nobody hacked anything and the trouble hides in policy, process and fine print.',
     capabilities: [
-      'Five incidents · OWASP LLM Top 10',
+      '17 incidents · Security Tower + Compliance Wing',
       'Attack first, then defend',
       'Real models trained in the browser',
       'Simulated chatbots · no AI API calls',
@@ -77,7 +77,20 @@ export const projects = [
       'Keeps playing offline, syncs later',
     ],
     stack: ['React', 'TypeScript', 'Phaser', 'Cloudflare Workers', 'D1', 'Clerk'],
-    links: [{ label: 'Play it', href: 'https://fortessfiles.aifortess.com' }],
+    links: [
+      { label: 'Play it', href: 'https://fortessfiles.app' },
+      { label: 'About the game', href: 'https://aifortess.com/fortess-files' },
+    ],
+    // What the game teaches, and where.
+    topics: [
+      ['Prompt injection', 'Floor 1'],
+      ['Indirect prompt injection', 'Floor 2'],
+      ['Training data poisoning', 'Floor 3'],
+      ['Adversarial AI', 'Floor 4'],
+      ['Rogue AI agents', 'Floor 5'],
+      ['AI governance & compliance', 'Compliance Wing'],
+    ],
+    frameworks: ['OWASP Top 10 for LLM apps', 'MITRE ATLAS', 'EU AI Act', 'NIST AI RMF', 'ISO/IEC 42001'],
     repo: { href: '', public: false },
   },
   {

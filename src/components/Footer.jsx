@@ -14,7 +14,7 @@ const Footer = () => (
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
         <div>
           <p className="text-veil text-lg">Rohit Kaundal</p>
-          <p className="text-saturn text-sm mt-1">Cybersecurity &amp; AI Builder · Founder, AIFortess</p>
+          <p className="text-saturn text-sm mt-1">Independent Technology Builder · Cybersecurity · Indie Game Development</p>
           <div className="flex gap-2 mt-6">
             {links.map((item) => (
               <a
