@@ -32,6 +32,22 @@ export const kinds = {
 
 export const entries = [
   {
+    date: '2026-12-11',
+    category: 'games',
+    kind: 'shipped',
+    title: 'Thela Hustle is out on itch.io',
+    body: 'A hypercasual browser game about Raju, a street hawker with seven days to pay back the moneylender. Weighing and bargaining mini-games, monkey thieves, upgrades, a story in Hinglish or English. Free to play on phone or desktop.',
+    href: 'https://aifortess.itch.io/thela-hustle',
+    linkLabel: 'Play it on itch.io',
+  },
+  {
+    date: '2026-12-11',
+    category: 'games',
+    kind: 'lesson',
+    title: 'Pixel art only scales by whole numbers',
+    body: 'Thela Hustle’s characters looked too small at 1×, so I tried 1.5× and 1.75×. Nearest-neighbour scaling at those sizes doubled some pixel rows and not others, and every walk cycle wobbled. The fix was to regenerate all five characters smaller and draw them at exactly 2×.',
+  },
+  {
     date: '2026-12-05',
     category: 'games',
     kind: 'shipped',

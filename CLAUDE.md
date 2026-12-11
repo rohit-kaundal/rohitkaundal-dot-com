@@ -25,17 +25,17 @@ Personal site of Rohit Kaundal, positioned as an **Independent Technology Builde
 ### Structure
 - `src/data/` holds every fact the site states. Edit content here, not in components.
   - `projects.js`: the security-side builds (Assessor, Vertias, Fortess Files, Handler, Hacker Cam). `repo.public: false` renders "Source · private". Fortess Files also carries `topics` and `frameworks`.
-  - `games.js`: Aghori facts, lore, moves, element chart, bestiary, sprites, progress and prototypes. Source of truth is the game repo (`~/Work/Projects/MISC/aghori-the-path-beyond`: README, PROJECT_STATUS.md, data/*.tres). Never mark something done that PROJECT_STATUS.md doesn't.
+  - `games.js`: `thelaHustle` (released; source of truth is the game repo `~/Work/Projects/GameDev/Hawker`, docs/GDD.md; play link https://aifortess.itch.io/thela-hustle; its pixel art was generated with PixelLab, never call it hand-drawn) and Aghori facts, lore, moves, element chart, bestiary, sprites, progress and prototypes. Source of truth is the game repo (`~/Work/Projects/MISC/aghori-the-path-beyond`: README, PROJECT_STATUS.md, data/*.tres). Never mark something done that PROJECT_STATUS.md doesn't.
   - `lab.js`: the Builder's Log. `category` (security · games · ai · independent) + `kind` (shipped, lesson, decision, release, failed, milestone). Instructions at the top of the file.
   - `evolution.js`: career phases + credentials, sourced from the 2026 professional profile.
   - `site.js`: email, socials, PGP.
 - `src/pages/`
   - `Home.jsx`: `home/HomeHero` (two-worlds isometric board), `home/Worlds` (World 01 and 02 panels, equal weight), `home/NowBuilding`, `home/BuildersLog`, `home/About`, `Contact`.
   - `Security.jsx`: `SecurityHero` (the Phaser lattice editor in `hero/`, Phaser only here), AIFortess, products (Fortess Files feature + `Lab.jsx` `Chapter`s), security engineering, experiments (OSS, Handler, `HackerCamChapter`), `Evolution`, `Thread`.
-  - `Games.jsx`: hero, Aghori + teaser, world, characters (`games/SpriteStrip`, `games/Bestiary`), combat + element chart, progress, expandable prototypes.
+  - `Games.jsx`: hero, Thela Hustle (01: trailer, cast sprites, story panels, itch link), Aghori + teaser, world, characters (`games/SpriteStrip`, `games/Bestiary`), combat + element chart, progress, expandable prototypes.
 - `src/components/home/worldsScene.js`: plain canvas 2D. West of the seam is the Smashan Bhoomi courtyard drawn with the game's v0.1 tiles/sprites (pivots from the game's ASSET_MANIFEST.md); east is a wireframe policy lattice with allowed/escalated/blocked signals; seam tiles rebuild. Pauses off-screen; still frame under reduced motion.
 - Lab-world components: `Blueprint.jsx` (unbuilt → built reveal), `LevelLoad.jsx`, `Inspector.jsx` (values only from `projects.js`), instruments in `components/instruments/`, `Navigation.jsx` (editor toolbar; ember accents on /games), `BuildCursor.jsx` (not shown on /games).
-- `public/builds/hackercam/`: real frames from the HackerCamFilter repo. `public/builds/aghori/`: real game art (`v01/` code-generated set, `v11/` current painted set) and the teaser video.
+- `public/builds/hackercam/`: real frames from the HackerCamFilter repo. `public/builds/thela-hustle/`: trailer, cover, sprite strips and story panels exported from the Thela Hustle repo. `public/builds/aghori/`: real game art (`v01/` code-generated set, `v11/` current painted set) and the teaser video.
 - Motion rules: every reveal fires once, no scroll-jacking, no sound, video never autoplays; under reduced motion everything renders already built.
 
 ### Colour tokens (tailwind.config.js)

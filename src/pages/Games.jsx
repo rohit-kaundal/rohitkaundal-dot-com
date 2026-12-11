@@ -4,7 +4,7 @@ import Reveal from '../components/Reveal'
 import SpriteStrip from '../components/games/SpriteStrip'
 import Bestiary from '../components/games/Bestiary'
 import { Link } from '../router'
-import { aghori, moves, elements, bestiary, poses, props, sprites, progress, prototypes } from '../data/games'
+import { aghori, moves, elements, bestiary, poses, props, sprites, progress, prototypes, thelaHustle } from '../data/games'
 
 /*
  * /games: World 02. A one-person indie studio page. Its own light (the dhuni
@@ -98,9 +98,10 @@ const GamesHero = () => {
           </MotionH1>
           <MotionP className="text-lg lg:text-xl text-bone/70 leading-relaxed max-w-xl mb-10" {...enter(0.16)}>
             A one-person indie studio. Right now that means{' '}
+            <span className="text-bone">Thela Hustle</span>, a street-hawker
+            game you can play today, and{' '}
             <span className="text-bone">Aghori: The Path Beyond</span>, a 2D
-            RPG set on a cremation ground at night, and the prototypes it took
-            to build it.
+            RPG set on a cremation ground at night, still in the making.
           </MotionP>
           <MotionDiv className="flex flex-wrap items-center gap-x-8 gap-y-4" {...enter(0.24)}>
             <a
@@ -112,6 +113,9 @@ const GamesHero = () => {
             </a>
             <a href="#teaser" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
               Watch the teaser <span aria-hidden="true">▶</span>
+            </a>
+            <a href="#thela-hustle" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
+              Play Thela Hustle <span aria-hidden="true">↓</span>
             </a>
           </MotionDiv>
         </div>
@@ -260,10 +264,119 @@ const Games = () => (
   <div className="bg-ash-void text-bone">
     <GamesHero />
 
-    {/* 01 · Aghori */}
+    {/* 01 · Thela Hustle (released) */}
+    <section id="thela-hustle" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_40%_at_75%_30%,rgba(246,166,35,0.10),transparent_70%)]" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto">
+        <Heading index="01" eyebrow={`Out now · ${thelaHustle.kind} · ${thelaHustle.engine}`}>
+          Thela <em className="text-ember-bright">Hustle.</em>
+        </Heading>
+
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
+          <Reveal className="lg:col-span-5 space-y-6">
+            <span className="rune inline-flex items-center gap-2 !text-ember-bright">
+              <span className="pulse-dot" aria-hidden="true" />
+              {thelaHustle.status.label}
+            </span>
+            <p className="text-xl lg:text-2xl font-light text-bone/90 leading-snug">{thelaHustle.pitch}</p>
+            <p className="text-bone/60 leading-relaxed">{thelaHustle.loop}</p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+              <a
+                href={thelaHustle.play}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 px-6 py-3 bg-ember text-ash-void font-medium hover:bg-ember-bright transition-colors duration-200"
+              >
+                Play free on itch.io
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+              </a>
+              <a href="#thela-trailer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
+                Watch the trailer <span aria-hidden="true">▶</span>
+              </a>
+            </div>
+          </Reveal>
+          <Reveal id="thela-trailer" className="lg:col-span-7 scroll-mt-24" delay={0.08}>
+            <figure className="hearth p-2">
+              <video
+                className="w-full aspect-video bg-black"
+                controls
+                preload="none"
+                playsInline
+                poster={thelaHustle.trailer.poster}
+              >
+                <source src={thelaHustle.trailer.src} type="video/mp4" />
+              </video>
+              <figcaption className="flex justify-between gap-4 px-2 pt-3 pb-1 rune !text-[0.6rem]">
+                <span>Launch trailer · original music</span>
+                <span className="tabular-nums">0:{thelaHustle.trailer.seconds}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-8 mb-8">
+          <Reveal className="lg:col-span-7 hearth p-7">
+            <p className="rune mb-6">The cast · sprites from the game</p>
+            <ul className="flex items-end justify-between gap-4 min-h-[11rem] overflow-x-auto bg-[radial-gradient(ellipse_60%_30%_at_50%_92%,rgba(246,166,35,0.14),transparent_70%)]">
+              {thelaHustle.cast.map((c) => (
+                <li key={c.name} className="flex flex-col items-center shrink-0 text-center">
+                  <SpriteStrip
+                    sprite={c.sprite}
+                    scale={2}
+                    label={`${c.name}, animated sprite from Thela Hustle`}
+                    style={{ imageRendering: 'pixelated' }}
+                  />
+                  <span className="text-sm text-bone mt-2">{c.name}</span>
+                  <span className="rune !text-[0.6rem]">{c.note}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal className="lg:col-span-5 hearth p-7" delay={0.08}>
+            <p className="rune mb-5">What&apos;s in it</p>
+            <ul className="space-y-2.5 mb-6">
+              {thelaHustle.facts.map((f) => (
+                <li key={f} className="flex gap-3 text-bone/80">
+                  <span className="text-ember" aria-hidden="true">✦</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <p className="rune mb-3">How it was made</p>
+            <ul className="space-y-2">
+              {thelaHustle.craft.map((f) => (
+                <li key={f} className="text-sm text-bone/55 border-l border-ash-border pl-4">{f}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal as="ol" className="grid sm:grid-cols-3 gap-6">
+          {thelaHustle.story.map((p, i) => (
+            <li key={p.src}>
+              <figure className="hearth p-2">
+                <img
+                  src={p.src}
+                  alt={`Thela Hustle story panel ${i + 1}: ${p.caption}`}
+                  loading="lazy"
+                  className="w-full"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+                <figcaption className="px-2 pt-3 pb-1 text-sm text-bone/60">
+                  <span className="rune !text-[0.6rem] mr-2">{i + 1}</span>
+                  {p.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+
+    {/* 02 · Aghori */}
     <section id="aghori" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
       <div className="max-w-7xl mx-auto">
-        <Heading index="01" eyebrow={`${aghori.kind} · ${aghori.engine}`}>
+        <Heading index="02" eyebrow={`${aghori.kind} · ${aghori.engine}`}>
           Aghori: <em className="text-ember-bright">The Path Beyond</em>
         </Heading>
 
@@ -312,11 +425,11 @@ const Games = () => (
       </div>
     </section>
 
-    {/* 02 · The world */}
+    {/* 03 · The world */}
     <section className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border">
       <div className="max-w-7xl mx-auto">
         <Heading
-          index="02"
+          index="03"
           eyebrow="Environments · Smashan Bhoomi"
           lede="A cremation ground by a river, at night. Banyans with prayer threads, a dhuni that never goes out, a bell gateway, ruined pillars, clay pots, and a shrine lamp gone cold."
         >
@@ -337,11 +450,11 @@ const Games = () => (
       </div>
     </section>
 
-    {/* 03 · Characters */}
+    {/* 04 · Characters */}
     <section id="characters" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
       <div className="max-w-7xl mx-auto">
         <Heading
-          index="03"
+          index="04"
           eyebrow="Characters · sprites · animation"
           lede="One ascetic with a trishul, ash and saffron. He walks in eight directions on the map and has his own poses for battle. His enemies are spirits that can be bound, and constructs that can only be broken."
         >
@@ -399,11 +512,11 @@ const Games = () => (
       </div>
     </section>
 
-    {/* 04 · Combat */}
+    {/* 05 · Combat */}
     <section id="combat" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
       <div className="max-w-7xl mx-auto">
         <Heading
-          index="04"
+          index="05"
           eyebrow="Gameplay · turn-based battles"
           lede="Walk into an enemy and the scene cuts to a side-on battle. Turns go by speed. Focus is the resource: strong moves cost it, the trishul doesn't. Defeated spirits are bound to the Aghori; constructs crumble. Lose, and you wake at the dhuni."
         >
@@ -430,11 +543,11 @@ const Games = () => (
       </div>
     </section>
 
-    {/* 05 · Progress */}
+    {/* 06 · Progress */}
     <section id="progress" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
-          <Heading index="05" eyebrow="Development progress" className="!mb-8">
+          <Heading index="06" eyebrow="Development progress" className="!mb-8">
             Where it <em className="text-ember-bright">stands.</em>
           </Heading>
           <Reveal>
@@ -459,11 +572,11 @@ const Games = () => (
       </div>
     </section>
 
-    {/* 06 · Prototypes */}
+    {/* 07 · Prototypes */}
     <section id="prototypes" className="relative px-6 lg:px-10 py-28 lg:py-36 border-t border-ash-border scroll-mt-16">
       <div className="max-w-7xl mx-auto">
         <Heading
-          index="06"
+          index="07"
           eyebrow="Experiments and prototypes"
           lede="The pieces underneath: art pipelines, Godot experiments, shaders, mechanics and sound. Open any of them for the details."
         >
