@@ -31,6 +31,7 @@ const games = {
   heading: ['Building worlds worth getting ', 'lost in.'],
   body: 'Exploring indie game development, interactive storytelling, game mechanics and immersive experiences.',
   items: [
+    { name: 'Thela Hustle', note: 'A street-hawker game: weigh, haggle, shoo the monkeys. Out now, free to play in the browser.', href: '/games#thela-hustle' },
     { name: 'Aghori: The Path Beyond', note: 'An isometric 2D RPG set on a cremation ground at night. Chapter One has a first playable build.', href: '/games' },
     { name: 'Godot experiments', note: 'One test map running on three art sets, and a shader that blends the ground into one surface.', href: '/games#prototypes' },
     { name: 'Game prototypes', note: 'Turn-based battles with elements, focus and spirits you can bind.', href: '/games#combat' },

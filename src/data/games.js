@@ -202,3 +202,49 @@ export const prototypes = [
     linkLabel: 'See it in the security lab',
   },
 ]
+
+// Thela Hustle: the released one. Source of truth is the game's repository
+// (~/Work/Projects/GameDev/Hawker: docs/GDD.md, src/data/*.json). Art in
+// public/builds/thela-hustle/ is exported straight from the game. The pixel
+// art was generated with PixelLab, so never describe it as hand-drawn.
+
+const TH = '/builds/thela-hustle'
+
+export const thelaHustle = {
+  name: 'Thela Hustle',
+  kind: 'Hypercasual browser game',
+  engine: 'Phaser 3 · TypeScript',
+  status: { label: 'Out now · free on itch.io', tone: 'live' },
+  play: 'https://aifortess.itch.io/thela-hustle',
+  pitch:
+    'Raju has a borrowed thela, a street full of customers and seven days to pay back Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, shoo the monkeys and grow a creaky cart into a proper business.',
+  loop:
+    'Tap a customer, pick from the cart, stop the tarazu needle in the green and hand it over. Days last three minutes. Stock goes stale, the mandi is a walk away, and happy customers in a row build a combo.',
+  facts: [
+    '7-day story in Rampur Haat',
+    '6 kinds of produce · 3 customer types · monkey thieves',
+    'Weighing and bargaining mini-games',
+    'Cart and hawker upgrades between days',
+    'Hinglish or English',
+    'Phone or desktop, one thumb',
+  ],
+  craft: [
+    'Pixel art generated with PixelLab, with walk cycles and a weighing animation',
+    'Music and sound effects synthesized in the browser, no audio files',
+    'Balance tuned with a bot that plays seeded test days at different skill levels',
+  ],
+  trailer: { src: `${TH}/trailer.mp4`, poster: `${TH}/trailer-poster.jpg`, seconds: 32 },
+  cover: `${TH}/cover.png`,
+  cast: [
+    { name: 'Raju', note: 'The hawker', sprite: { src: `${TH}/raju-walk-s.png`, frames: 6, size: 56, fps: 10 } },
+    { name: 'Raju at the tarazu', note: 'Weighing', sprite: { src: `${TH}/raju-weigh-s.png`, frames: 6, size: 76, fps: 8 } },
+    { name: 'Aunty-ji', note: 'Bargains', sprite: { src: `${TH}/aunty-walk-s.png`, frames: 6, size: 56, fps: 10 } },
+    { name: 'Babu-ji', note: 'In a hurry', sprite: { src: `${TH}/office-walk-s.png`, frames: 6, size: 56, fps: 10 } },
+    { name: 'Bandar', note: 'Steals bananas', sprite: { src: `${TH}/monkey-run-e.png`, frames: 6, size: 36, fps: 14 } },
+  ],
+  story: [
+    { src: `${TH}/story-intro-1.png`, caption: 'Papa’s old thela breaks.' },
+    { src: `${TH}/story-intro-2.png`, caption: 'Guddi gets into college. The fees are due.' },
+    { src: `${TH}/story-intro-3.png`, caption: 'Seth-ji lends a rusty cart. “Interest is daily, beta!”' },
+  ],
+}
