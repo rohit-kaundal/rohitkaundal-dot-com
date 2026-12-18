@@ -272,7 +272,7 @@ const Games = () => (
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_40%_at_75%_30%,rgba(246,166,35,0.10),transparent_70%)]" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto">
         <Heading index="01" eyebrow={`Out now · ${saanpSeedhi.kind} · ${saanpSeedhi.engine}`}>
-          Saanp <em className="text-ember-bright">Seedhi.</em>
+          Saanp Seedhi: <em className="text-ember-bright">Luck &amp; Choice.</em>
         </Heading>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
