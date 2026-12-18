@@ -32,6 +32,15 @@ export const kinds = {
 
 export const entries = [
   {
+    date: '2026-12-18',
+    category: 'games',
+    kind: 'shipped',
+    title: 'Saanp Seedhi is live',
+    body: 'Snakes and ladders where you roll two dice and keep one. Three boards, computer rivals, and online rooms for two to four players. Free to play in the browser; the Android and iOS apps come next.',
+    href: 'https://saanpseedhi.aifortess.com/',
+    linkLabel: 'Play it',
+  },
+  {
     date: '2026-12-11',
     category: 'games',
     kind: 'shipped',
