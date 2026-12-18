@@ -203,49 +203,135 @@ export const prototypes = [
   },
 ]
 
-// Thela Hustle: the released one. Source of truth is the game's repository
-// (~/Work/Projects/GameDev/Hawker: docs/GDD.md, src/data/*.json). Art in
+// Thela Hustle: source of truth is the game's repository
+// (~/Work/Projects/GameDev/Thela-Hustle: docs/GDD.md, src/data/*.json). Art in
 // public/builds/thela-hustle/ is exported straight from the game. The pixel
 // art was generated with PixelLab, so never describe it as hand-drawn.
+// Mumbai is only in the phone apps, which are not in the stores yet: keep
+// saying "coming" until they are.
 
 const TH = '/builds/thela-hustle'
+
+// Sprite strips: [file, frame width, frame height, frames, frames a second].
+const strip = (who, w, h, frames, fps) => ({ src: `${TH}/go-${who}.png`, w, h, frames, fps })
 
 export const thelaHustle = {
   name: 'Thela Hustle',
   kind: 'Hypercasual browser game',
   engine: 'Phaser 3 · TypeScript',
+  version: '3.5.0',
   status: { label: 'Out now · free on itch.io', tone: 'live' },
   play: 'https://aifortess.itch.io/thela-hustle',
+  about: 'https://rohit-kaundal.github.io/thela-hustle/',
   pitch:
-    'Raju has a borrowed thela, a street full of customers and seven days to pay back Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, shoo the monkeys and grow a creaky cart into a proper business.',
+    'Raju has a borrowed thela, a street full of customers and a loan to pay back to Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, hide from the inspector, and take a creaky cart from Rampur to Old Delhi.',
   loop:
-    'Tap a customer, pick from the cart, stop the tarazu needle in the green and hand it over. Days last three minutes. Stock goes stale, the mandi is a walk away, and happy customers in a row build a combo.',
+    'Tap a customer, pick from the cart, stop the tarazu needle in the green and hand it over. Days last three minutes. Stock goes stale, the mandi is a walk away, and happy customers in a row build a combo. Next stop is Mumbai, where Raju gets a shop of his own: 14 more days, coming with the phone apps.',
   facts: [
-    '7-day story in Rampur Haat',
-    '6 kinds of produce · 3 customer types · monkey thieves',
-    'Weighing and bargaining mini-games',
-    'Cart and hawker upgrades between days',
-    'Hinglish or English',
+    'A 14-day story in the browser: Rampur, then Old Delhi',
+    'Endless mode, with a card to pick and a goal to chase each day',
+    'Raids, wedding processions, a rival, a monkey and a cow',
+    'Cart upgrades, a digital scale, UPI, and Chotu to run deliveries',
+    'English or Hinglish',
     'Phone or desktop, one thumb',
+    'Mumbai coming with the Android and iOS apps',
   ],
   craft: [
-    'Pixel art generated with PixelLab, with walk cycles and a weighing animation',
-    'Music and sound effects synthesized in the browser, no audio files',
-    'Balance tuned with a bot that plays seeded test days at different skill levels',
+    'Pixel art generated with PixelLab; the whole cast, every house and every comic redrawn for v3.2',
+    'Music made with Suno; the 30 sound effects are synthesized by the project’s own code',
+    'Balance tuned with a bot that plays seeded test days, inside a suite of 346 tests',
   ],
-  trailer: { src: `${TH}/trailer.mp4`, poster: `${TH}/trailer-poster.jpg`, seconds: 32 },
-  cover: `${TH}/cover.png`,
+  trailer: { src: `${TH}/trailer.mp4`, poster: `${TH}/trailer-poster.jpg`, length: '1:00' },
+  screens: [
+    { src: `${TH}/play-rampur.webp`, caption: 'Rampur, day 5. Restocking at the market while the clock runs.' },
+    { src: `${TH}/play-mumbai.webp`, caption: 'Mumbai, day 7. A queue at the counter, and buckets from the balconies. Coming with the apps.' },
+  ],
   cast: [
-    { name: 'Raju', note: 'The hawker', sprite: { src: `${TH}/raju-walk-s.png`, frames: 6, size: 56, fps: 10 } },
-    { name: 'Raju at the tarazu', note: 'Weighing', sprite: { src: `${TH}/raju-weigh-s.png`, frames: 6, size: 76, fps: 8 } },
-    { name: 'Aunty-ji', note: 'Bargains', sprite: { src: `${TH}/aunty-walk-s.png`, frames: 6, size: 56, fps: 10 } },
-    { name: 'Babu-ji', note: 'In a hurry', sprite: { src: `${TH}/office-walk-s.png`, frames: 6, size: 56, fps: 10 } },
-    { name: 'Bandar', note: 'Steals bananas', sprite: { src: `${TH}/monkey-run-e.png`, frames: 6, size: 36, fps: 14 } },
+    { name: 'Raju', note: 'The hawker', sprite: strip('raju', 71, 126, 8, 9) },
+    { name: 'Chotu', note: 'Runs deliveries', sprite: strip('chotu', 53, 107, 8, 9) },
+    { name: 'Bandar', note: 'Steals bananas', sprite: strip('monkey', 37, 66, 8, 10) },
+    { name: 'Gauri', note: 'Eats the spinach', sprite: strip('cow', 152, 127, 6, 5) },
+    { name: 'Inspector', note: 'Cover the cart!', sprite: strip('inspector', 85, 118, 8, 9) },
+    { name: 'Pappu', note: 'The rival', sprite: strip('pappu', 101, 119, 7, 8) },
+    { name: 'The crow', note: 'Mumbai’s thief', sprite: strip('crow', 68, 70, 6, 10) },
   ],
+  // From the game's src/data: days.json, customers.json, produce.json (v3.5.0).
+  numbers: {
+    cities: [
+      {
+        id: 'rampur',
+        name: 'Rampur',
+        note: 'The borrowed cart',
+        days: [
+          { target: 500, weather: 'Sunny', event: 'Learning the cart' },
+          { target: 600, weather: 'Rain', event: 'Aunty-ji starts to haggle' },
+          { target: 700, weather: 'Sunny', event: 'Cricket in the lane' },
+          { target: 800, weather: 'Sunny', event: 'The monkey arrives' },
+          { target: 900, weather: 'Sunny', event: 'Office-goers, and a hungry cow' },
+          { target: 1000, weather: 'Heatwave', event: 'Produce spoils fast' },
+          { target: 1200, weather: 'Festive', event: 'The Haat Mela' },
+        ],
+      },
+      {
+        id: 'delhi',
+        name: 'Old Delhi',
+        note: 'Bigger crowds, and a rival',
+        days: [
+          { target: 1600, weather: 'Sunny', event: 'Halwai-ji’s first big order' },
+          { target: 1700, weather: 'Sunny', event: 'The first raid' },
+          { target: 1700, weather: 'Rain', event: 'A raid in the rain' },
+          { target: 1900, weather: 'Sunny', event: 'A wedding procession' },
+          { target: 1900, weather: 'Sunny', event: 'Pappu turns up, and so does the inspector' },
+          { target: 1900, weather: 'Heatwave', event: 'A procession, and Pappu' },
+          { target: 2100, weather: 'Festive', event: 'Diwali bazaar: everything at once' },
+        ],
+      },
+      {
+        id: 'mumbai',
+        name: 'Mumbai',
+        note: 'His own shop · coming with the apps',
+        days: [
+          { target: 2200, weather: 'Sunny', event: 'Opening day' },
+          { target: 2400, weather: 'Sunny', event: 'The local train brings a rush' },
+          { target: 2600, weather: 'Sunny', event: 'The Dabbawala, and crows' },
+          { target: 2700, weather: 'Sunny', event: 'Pappu hangs a CLOSED sign' },
+          { target: 2900, weather: 'Rain', event: 'Pull the awning before it pours' },
+          { target: 3200, weather: 'Rain', event: 'Corn is in' },
+          { target: 3300, weather: 'Sunny', event: 'The Sunday crowd' },
+          { target: 3400, weather: 'Heatwave', event: 'Produce spoils fast' },
+          { target: 3500, weather: 'Sunny', event: 'Two trains' },
+          { target: 3800, weather: 'Rain', event: 'It pours twice' },
+          { target: 3900, weather: 'Sunny', event: 'No trains, so orders come by bucket' },
+          { target: 4000, weather: 'Sunny', event: 'Pappu is up to no good, twice' },
+          { target: 4200, weather: 'Rain', event: 'Festival eve' },
+          { target: 4200, weather: 'Festive', event: 'The festival: everything at once' },
+        ],
+      },
+    ],
+    customers: [
+      { name: 'Office-goer', note: 'One item, right now', seconds: 14, sprite: strip('office', 61, 112, 8, 7) },
+      { name: 'Commuter', note: 'Off the train · Mumbai', seconds: 16, sprite: strip('commuter', 60, 120, 8, 9) },
+      { name: 'Dabbawala', note: 'Tips double · Mumbai', seconds: 22, sprite: strip('dabba', 64, 123, 8, 9) },
+      { name: 'Neighbour', note: 'No fuss, no haggling', seconds: 25, sprite: strip('normal', 67, 125, 8, 9) },
+      { name: 'Aunty-ji', note: 'Loves to haggle', seconds: 40, sprite: strip('aunty', 85, 117, 6, 5) },
+      { name: 'Halwai-ji', note: 'Big orders · Old Delhi', seconds: 45, sprite: strip('halwai', 74, 119, 8, 7) },
+      { name: 'Shanta Tai', note: 'The landlady · Mumbai', seconds: 45, sprite: strip('shanta', 67, 117, 8, 7) },
+    ],
+    // decay: points of freshness (out of 100) lost a minute on the first cart.
+    produce: [
+      { name: 'Apples', unit: 'a kilo', buy: 80, sell: 140, decay: 10, src: `${TH}/produce-seb.png` },
+      { name: 'Bananas', unit: 'a dozen', buy: 30, sell: 60, decay: 28, src: `${TH}/produce-kela.png` },
+      { name: 'Onions', unit: 'a kilo', buy: 25, sell: 45, decay: 6, src: `${TH}/produce-pyaaz.png` },
+      { name: 'Tomatoes', unit: 'a kilo', buy: 20, sell: 40, decay: 22, src: `${TH}/produce-tamatar.png` },
+      { name: 'Coconuts', unit: 'each', buy: 20, sell: 40, decay: 3, src: `${TH}/produce-nariyal.png` },
+      { name: 'Potatoes', unit: 'a kilo', buy: 15, sell: 30, decay: 4, src: `${TH}/produce-aloo.png` },
+      { name: 'Spinach', unit: 'a bunch', buy: 10, sell: 25, decay: 40, src: `${TH}/produce-palak.png` },
+    ],
+  },
   story: [
-    { src: `${TH}/story-intro-1.png`, caption: 'Papa’s old thela breaks.' },
-    { src: `${TH}/story-intro-2.png`, caption: 'Guddi gets into college. The fees are due.' },
-    { src: `${TH}/story-intro-3.png`, caption: 'Seth-ji lends a rusty cart. “Interest is daily, beta!”' },
+    { src: `${TH}/story-intro-1.webp`, caption: 'Papa’s old thela breaks.' },
+    { src: `${TH}/story-intro-2.webp`, caption: 'Guddi gets into college. The fees are due.' },
+    { src: `${TH}/story-intro-3.webp`, caption: 'Seth-ji lends a rusty cart. “Interest is daily, beta!”' },
   ],
 }
 

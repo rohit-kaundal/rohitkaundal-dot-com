@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import SpriteStrip from '../components/games/SpriteStrip'
 import Bestiary from '../components/games/Bestiary'
+import ThelaNumbers from '../components/games/ThelaNumbers'
 import { Link } from '../router'
 import { aghori, moves, elements, bestiary, poses, props, sprites, progress, prototypes, saanpSeedhi, thelaHustle } from '../data/games'
 
@@ -377,6 +378,9 @@ const Games = () => (
               <a href="#thela-trailer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
                 Watch the trailer <span aria-hidden="true">▶</span>
               </a>
+              <a href={thelaHustle.about} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
+                About the game <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </Reveal>
           <Reveal id="thela-trailer" className="lg:col-span-7 scroll-mt-24" delay={0.08}>
@@ -391,34 +395,26 @@ const Games = () => (
                 <source src={thelaHustle.trailer.src} type="video/mp4" />
               </video>
               <figcaption className="flex justify-between gap-4 px-2 pt-3 pb-1 rune !text-[0.6rem]">
-                <span>Launch trailer · original music</span>
-                <span className="tabular-nums">0:{thelaHustle.trailer.seconds}</span>
+                <span>Trailer · recorded in the game</span>
+                <span className="tabular-nums">{thelaHustle.trailer.length}</span>
               </figcaption>
             </figure>
           </Reveal>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 mb-8">
-          <Reveal className="lg:col-span-7 hearth p-7">
-            <p className="rune mb-6">The cast · sprites from the game</p>
-            <ul className="flex items-end justify-between gap-4 min-h-[11rem] overflow-x-auto bg-[radial-gradient(ellipse_60%_30%_at_50%_92%,rgba(246,166,35,0.14),transparent_70%)]">
-              {thelaHustle.cast.map((c) => (
-                <li key={c.name} className="flex flex-col items-center shrink-0 text-center">
-                  <SpriteStrip
-                    sprite={c.sprite}
-                    scale={2}
-                    label={`${c.name}, animated sprite from Thela Hustle`}
-                    style={{ imageRendering: 'pixelated' }}
-                  />
-                  <span className="text-sm text-bone mt-2">{c.name}</span>
-                  <span className="rune !text-[0.6rem]">{c.note}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal className="lg:col-span-5 hearth p-7" delay={0.08}>
+        <Reveal className="grid sm:grid-cols-2 gap-6 mb-16">
+          {thelaHustle.screens.map((p) => (
+            <figure key={p.src} className="hearth p-2">
+              <img src={p.src} alt={`Thela Hustle: ${p.caption}`} width="1600" height="900" loading="lazy" className="w-full" />
+              <figcaption className="px-2 pt-3 pb-1 text-sm text-bone/60">{p.caption}</figcaption>
+            </figure>
+          ))}
+        </Reveal>
+
+        <ThelaNumbers>
+          <Reveal className="lg:col-span-5 hearth p-6 sm:p-8" delay={0.08}>
             <p className="rune mb-5">What&apos;s in it</p>
-            <ul className="space-y-2.5 mb-6">
+            <ul className="space-y-2.5 mb-8">
               {thelaHustle.facts.map((f) => (
                 <li key={f} className="flex gap-3 text-bone/80">
                   <span className="text-ember" aria-hidden="true">✦</span>
@@ -433,7 +429,24 @@ const Games = () => (
               ))}
             </ul>
           </Reveal>
-        </div>
+        </ThelaNumbers>
+
+        <Reveal className="hearth p-6 sm:p-8 mb-8">
+          <p className="rune mb-6">Also on the street · sprites from the game</p>
+          <ul className="flex items-end justify-between gap-8 overflow-x-auto pb-2">
+            {thelaHustle.cast.map((c) => (
+              <li key={c.name} className="flex flex-col items-center shrink-0 text-center">
+                <SpriteStrip
+                  sprite={c.sprite}
+                  label={`${c.name}, animated sprite from Thela Hustle`}
+                  style={{ imageRendering: 'pixelated' }}
+                />
+                <span className="text-sm text-bone mt-3">{c.name}</span>
+                <span className="text-xs text-bone/55">{c.note}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
 
         <Reveal as="ol" className="grid sm:grid-cols-3 gap-6">
           {thelaHustle.story.map((p, i) => (
