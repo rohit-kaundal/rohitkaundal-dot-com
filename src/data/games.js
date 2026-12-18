@@ -248,3 +248,45 @@ export const thelaHustle = {
     { src: `${TH}/story-intro-3.png`, caption: 'Seth-ji lends a rusty cart. “Interest is daily, beta!”' },
   ],
 }
+
+// Saanp Seedhi: source of truth is the game's repository
+// (~/Work/Projects/GameDev/SaanmpSeedhi: docs/GDD.md, src/data/boards.json). Art in
+// public/builds/saanp-seedhi/ is exported from the game. Characters, snakes and
+// ladders are vector art drawn in code; PixelLab made two backdrops and the logo.
+
+const SS = '/builds/saanp-seedhi'
+
+export const saanpSeedhi = {
+  kind: 'Multiplayer board game',
+  engine: 'Phaser 3 · TypeScript',
+  status: { label: 'Out now · free in the browser', tone: 'live' },
+  play: 'https://saanpseedhi.aifortess.com/',
+  about: 'https://rohit-kaundal.github.io/saanp-seedhi/',
+  pitch:
+    'Snakes and ladders where you get a say: roll two dice, see where each one lands, and keep one. Climb the virtues, dodge the vices, and race friends or the computer to Moksha.',
+  loop:
+    'It goes back to Moksha Patam, the old Indian board where good deeds lift you and bad ones pull you down. Clay pots hold powers: a flute that sends every snake to sleep, and a swap that trades places with the player ahead.',
+  cover: { src: `${SS}/ghats.webp`, caption: 'River Ghats · 64 squares' },
+  facts: [
+    'Three boards of 49, 64 and 100 squares, plus a tutorial',
+    'Private rooms for 2 to 4 players, by code or link',
+    'Quick match with whoever is around',
+    'Computer rivals at three levels, with the same honest dice',
+    'Android and iOS apps coming soon',
+  ],
+  craft: [
+    'Characters, snakes and ladders are vector art drawn in code; PixelLab made two backdrops and the logo',
+    'Online rooms run on Cloudflare Workers and Durable Objects, and the server rolls the dice',
+    'Match length, fairness and powers tuned with thousands of simulated matches',
+  ],
+  cast: [
+    { name: 'Tara', note: 'Makes kites', src: `${SS}/tara-joy.svg` },
+    { name: 'Bhola', note: 'A potter', src: `${SS}/bhola-joy.svg` },
+    { name: 'Dadi', note: 'Knows every rule', src: `${SS}/dadi-joy.svg` },
+    { name: 'Gopi', note: 'Plays the flute', src: `${SS}/gopi-joy.svg` },
+  ],
+  boards: [
+    { src: `${SS}/garden.webp`, caption: 'Ashram Garden. One easy rival.' },
+    { src: `${SS}/moksha.webp`, caption: 'Moksha Patam. The flute is playing, so the snakes are asleep.' },
+  ],
+}
