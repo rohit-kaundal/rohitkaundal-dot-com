@@ -347,7 +347,7 @@ export const saanpSeedhi = {
   engine: 'Phaser 3 · TypeScript',
   status: { label: 'Out now · free in the browser', tone: 'live' },
   play: 'https://saanpseedhi.aifortess.com/',
-  about: 'https://rohit-kaundal.github.io/saanp-seedhi/',
+  about: 'https://about-saanpseedhi.aifortess.com/',
   pitch:
     'Snakes and ladders where you get a say: roll two dice, see where each one lands, and keep one. Climb the virtues, dodge the vices, and race friends or the computer to Moksha.',
   loop:
