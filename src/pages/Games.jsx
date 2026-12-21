@@ -290,11 +290,8 @@ const Games = () => (
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 px-6 py-3 bg-ember text-ash-void font-medium hover:bg-ember-bright transition-colors duration-200"
               >
-                Play free in your browser
+                Play now
                 <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-              </a>
-              <a href={saanpSeedhi.about} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
-                About the game <span aria-hidden="true">↗</span>
               </a>
             </div>
           </Reveal>
