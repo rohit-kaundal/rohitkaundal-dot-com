@@ -345,9 +345,8 @@ const SS = '/builds/saanp-seedhi'
 export const saanpSeedhi = {
   kind: 'Multiplayer board game',
   engine: 'Phaser 3 · TypeScript',
-  status: { label: 'Out now · free in the browser', tone: 'live' },
-  play: 'https://saanpseedhi.aifortess.com/',
-  about: 'https://about-saanpseedhi.aifortess.com/',
+  status: { label: 'Out now · on the App Store and in the browser', tone: 'live' },
+  play: 'https://onelink.to/j6erpw', // sends each visitor to their app store
   pitch:
     'Snakes and ladders where you get a say: roll two dice, see where each one lands, and keep one. Climb the virtues, dodge the vices, and race friends or the computer to Moksha.',
   loop:
@@ -358,7 +357,7 @@ export const saanpSeedhi = {
     'Private rooms for 2 to 4 players, by code or link',
     'Quick match with whoever is around',
     'Computer rivals at three levels, with the same honest dice',
-    'Android and iOS apps coming soon',
+    'On the App Store for iPhone and iPad',
   ],
   craft: [
     'Characters, snakes and ladders are vector art drawn in code; PixelLab made two backdrops and the logo',
