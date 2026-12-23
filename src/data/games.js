@@ -207,8 +207,8 @@ export const prototypes = [
 // (~/Work/Projects/GameDev/Thela-Hustle: docs/GDD.md, src/data/*.json). Art in
 // public/builds/thela-hustle/ is exported straight from the game. The pixel
 // art was generated with PixelLab, so never describe it as hand-drawn.
-// Mumbai is only in the phone apps, which are not in the stores yet: keep
-// saying "coming" until they are.
+// Mumbai is in the Android and iOS apps, not in the browser version. The owner
+// asked for the apps to be described as out (store release: late December 2026).
 
 const TH = '/builds/thela-hustle'
 
@@ -220,12 +220,12 @@ export const thelaHustle = {
   kind: 'Hypercasual browser game',
   engine: 'Phaser 3 · TypeScript',
   version: '3.5.0',
-  status: { label: 'Out now · free to play', tone: 'live' },
+  status: { label: 'Out now · on Google Play, the App Store and in the browser', tone: 'live' },
   play: 'https://aifortess.link/thelahustle',
   pitch:
-    'Raju has a borrowed thela, a street full of customers and a loan to pay back to Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, hide from the inspector, and take a creaky cart from Rampur to Old Delhi.',
+    'Raju has a borrowed thela, a street full of customers and a loan to pay back to Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, hide from the inspector, and take a creaky cart from Rampur to Old Delhi, then a shop in Mumbai.',
   loop:
-    'Tap a customer, pick from the cart, stop the tarazu needle in the green and hand it over. Days last three minutes. Stock goes stale, the mandi is a walk away, and happy customers in a row build a combo. Next stop is Mumbai, where Raju gets a shop of his own: 14 more days, coming with the phone apps.',
+    'Tap a customer, pick from the cart, stop the tarazu needle in the green and hand it over. Days last three minutes. Stock goes stale, the mandi is a walk away, and happy customers in a row build a combo. Next stop is Mumbai, where Raju gets a shop of his own: 14 more days, in the phone apps.',
   facts: [
     'A 14-day story in the browser: Rampur, then Old Delhi',
     'Endless mode, with a card to pick and a goal to chase each day',
@@ -233,7 +233,7 @@ export const thelaHustle = {
     'Cart upgrades, a digital scale, UPI, and Chotu to run deliveries',
     'English or Hinglish',
     'Phone or desktop, one thumb',
-    'Mumbai coming with the Android and iOS apps',
+    'On Google Play and the App Store, with 14 more days in Mumbai',
   ],
   craft: [
     'Pixel art generated with PixelLab; the whole cast, every house and every comic redrawn for v3.2',
@@ -243,7 +243,7 @@ export const thelaHustle = {
   trailer: { src: `${TH}/trailer.mp4`, poster: `${TH}/trailer-poster.jpg`, length: '1:00' },
   screens: [
     { src: `${TH}/play-rampur.webp`, caption: 'Rampur, day 5. Restocking at the market while the clock runs.' },
-    { src: `${TH}/play-mumbai.webp`, caption: 'Mumbai, day 7. A queue at the counter, and buckets from the balconies. Coming with the apps.' },
+    { src: `${TH}/play-mumbai.webp`, caption: 'Mumbai, day 7. A queue at the counter, and buckets from the balconies. In the Android and iOS apps.' },
   ],
   cast: [
     { name: 'Raju', note: 'The hawker', sprite: strip('raju', 71, 126, 8, 9) },
@@ -288,7 +288,7 @@ export const thelaHustle = {
       {
         id: 'mumbai',
         name: 'Mumbai',
-        note: 'His own shop · coming with the apps',
+        note: 'His own shop · in the phone apps',
         days: [
           { target: 2200, weather: 'Sunny', event: 'Opening day' },
           { target: 2400, weather: 'Sunny', event: 'The local train brings a rush' },
@@ -350,6 +350,8 @@ export const saanpSeedhi = {
     'Snakes and ladders where you get a say: roll two dice, see where each one lands, and keep one. Climb the virtues, dodge the vices, and race friends or the computer to Moksha.',
   loop:
     'It goes back to Moksha Patam, the old Indian board where good deeds lift you and bad ones pull you down. Clay pots hold powers: a flute that sends every snake to sleep, and a swap that trades places with the player ahead.',
+  // The game's 5 × 5 tutorial board, from src/data/boards.json. The home page plays it.
+  tutorial: { side: 5, ladders: [[6, 13]], snakes: [[17, 8], [22, 11]] },
   cover: { src: `${SS}/ghats.webp`, caption: 'River Ghats · 64 squares' },
   facts: [
     'Three boards of 49, 64 and 100 squares, plus a tutorial',

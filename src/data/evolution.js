@@ -65,6 +65,9 @@ export const phases = [
   },
 ]
 
+// The disciplines behind the builds, for the home page.
+export const skills = ['Offensive security', 'Digital forensics', 'DevSecOps', 'Cloud', 'AI security', 'Game development']
+
 export const record = {
   education: 'MCA, Computer Software Engineering · BCA, Computer Science',
   credentials: [

@@ -36,7 +36,7 @@ export const entries = [
     category: 'games',
     kind: 'shipped',
     title: 'Thela Hustle 3.5: redrawn, and twice as long',
-    body: 'A week after launch, the browser game has a second city, Old Delhi, with raids, wedding processions and a rival, plus an Endless mode. Every character, house and comic has been redrawn in one cartoon style. Mumbai is built too, and comes with the phone apps.',
+    body: 'A week after launch, the browser game has a second city, Old Delhi, with raids, wedding processions and a rival, plus an Endless mode. Every character, house and comic has been redrawn in one cartoon style. Mumbai is built too, and is in the phone apps.',
     href: '/games#thela-hustle',
     linkLabel: 'See the numbers and the new trailer',
   },
