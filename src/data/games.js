@@ -346,7 +346,7 @@ export const saanpSeedhi = {
   kind: 'Multiplayer board game',
   engine: 'Phaser 3 · TypeScript',
   status: { label: 'Out now · on the App Store and in the browser', tone: 'live' },
-  play: 'https://onelink.to/j6erpw', // sends each visitor to their app store
+  play: 'https://aifortess.link/saanpseedhi', // sends each visitor to their app store
   pitch:
     'Snakes and ladders where you get a say: roll two dice, see where each one lands, and keep one. Climb the virtues, dodge the vices, and race friends or the computer to Moksha.',
   loop:
