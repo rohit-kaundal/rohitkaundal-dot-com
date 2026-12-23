@@ -220,9 +220,8 @@ export const thelaHustle = {
   kind: 'Hypercasual browser game',
   engine: 'Phaser 3 · TypeScript',
   version: '3.5.0',
-  status: { label: 'Out now · free on itch.io', tone: 'live' },
-  play: 'https://aifortess.itch.io/thela-hustle',
-  about: 'https://rohit-kaundal.github.io/thela-hustle/',
+  status: { label: 'Out now · free to play', tone: 'live' },
+  play: 'https://aifortess.link/thelahustle',
   pitch:
     'Raju has a borrowed thela, a street full of customers and a loan to pay back to Seth-ji, the moneylender. Weigh the sabzi, haggle with Aunty-ji, hide from the inspector, and take a creaky cart from Rampur to Old Delhi.',
   loop:
