@@ -330,3 +330,29 @@ h1, h2, h3, h4 {
     color: #b59a7e;
   }
 }
+
+/* Music switch: four level bars, low and still when off, moving when on. */
+.eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.eq > span {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform: scaleY(calc(var(--h) * 0.6));
+  transition: transform 0.3s ease;
+}
+.eq--on > span {
+  transform: scaleY(var(--h));
+  animation: eq-level 1.7s ease-in-out infinite alternate;
+}
+@keyframes eq-level {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(var(--h)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq--on > span { animation: none; }
+}
