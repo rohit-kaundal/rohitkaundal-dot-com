@@ -81,7 +81,9 @@ const STOPS = [
 const AT = Object.fromEntries(STOPS.map((q, k) => [q.id, k]))
 
 export async function createWorld(canvas, { still = false, onEvent = () => {} } = {}) {
-  const engine = new Engine(canvas, true, { powerPreference: 'high-performance' })
+  // Left alone, Babylon sets touch-action: none on the canvas, and since the
+  // canvas fills the screen, phones could not scroll the page.
+  const engine = new Engine(canvas, true, { powerPreference: 'high-performance', doNotHandleTouchAction: true })
   const coarse = window.matchMedia('(pointer: coarse)').matches
   let quality = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2)
   engine.setHardwareScalingLevel(1 / quality)
@@ -91,7 +93,7 @@ export async function createWorld(canvas, { still = false, onEvent = () => {} } 
   scene.fogMode = Scene.FOGMODE_EXP2
   scene.fogDensity = 0.02
   scene.fogColor = VOID
-  scene.skipPointerMovePicking = true
+  scene.detachControl() // the page handles taps itself
   scene.autoClear = true
   scene.imageProcessingConfiguration.contrast = 1.15
   scene.imageProcessingConfiguration.exposure = 1.15
