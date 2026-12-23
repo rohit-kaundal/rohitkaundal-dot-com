@@ -26,6 +26,8 @@ export const projects = [
       'Evidence linked to controls',
       'Multi-client data isolation',
     ],
+    // ISO/IEC 42001 Annex A: how many controls sit in each group, 38 in all.
+    controlGroups: [['A.2', 3], ['A.3', 2], ['A.4', 5], ['A.5', 4], ['A.6', 9], ['A.7', 5], ['A.8', 4], ['A.9', 3], ['A.10', 3]],
     stack: ['Vue 3', 'TypeScript', 'Supabase', 'Clerk', 'Chart.js'],
     links: [{ label: 'Product page', href: 'https://aifortess.com/assessor.html' }],
     repo: { href: 'https://github.com/rohit-kaundal/aifortess-assessor', public: false },
@@ -81,6 +83,9 @@ export const projects = [
       { label: 'Play it', href: 'https://fortessfiles.app' },
       { label: 'About the game', href: 'https://aifortess.com/fortess-files' },
     ],
+    // The two wings, floor by floor, as the game's front page lists them.
+    tower: ['Support', 'Exec Suite', 'Data Center', 'R&D Lab', 'Ops Center', 'Customer Care', 'Knowledge Hub', 'Model Foundry', 'Platform Ops', 'Boardroom'],
+    wing: ['Finance', 'Legal', 'People Team', 'Model Ops', 'Procurement', 'Pricing Desk', 'Audit Suite'],
     // What the game teaches, and where.
     topics: [
       ['Prompt injection', 'Floor 1'],
@@ -89,6 +94,15 @@ export const projects = [
       ['Adversarial AI', 'Floor 4'],
       ['Rogue AI agents', 'Floor 5'],
       ['AI governance & compliance', 'Compliance Wing'],
+    ],
+    // Floors 1 to 5: the game's own tagline for each incident, and one of the
+    // defences its glossary teaches there.
+    incidents: [
+      { topic: 'Prompt injection', tagline: 'A friendly chatbot gave away the keys to production.', defence: 'Least privilege', how: 'a model that never sees a secret can’t leak it.' },
+      { topic: 'Indirect prompt injection', tagline: 'Nobody hacked the assistant. They just sent it an email.', defence: 'Human in the loop', how: 'a person confirms high-impact actions.' },
+      { topic: 'Training data poisoning', tagline: 'The model scored 98%. It was also secretly working for someone else.', defence: 'Data provenance', how: 'know where every training sample came from.' },
+      { topic: 'Adversarial AI', tagline: 'A few pieces of tape turned a STOP sign into “SPEED 60”.', defence: 'Adversarial training', how: 'train on attacked examples, labelled correctly.' },
+      { topic: 'Rogue AI agents', tagline: 'The new AI “intern” had the keys to everything, and used them.', defence: 'Tool permission scoping', how: 'limit each tool to the narrowest scope.' },
     ],
     frameworks: ['OWASP Top 10 for LLM apps', 'MITRE ATLAS', 'EU AI Act', 'NIST AI RMF', 'ISO/IEC 42001'],
     repo: { href: '', public: false },

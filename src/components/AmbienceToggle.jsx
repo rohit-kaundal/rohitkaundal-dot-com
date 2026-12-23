@@ -19,11 +19,14 @@ const AmbienceToggle = () => {
 
   useEffect(() => {
     if (!isWanted()) return undefined
-    const events = ['click', 'keydown']
+    // A tap on plain ground makes no click on iPhones, so listen for its touchend.
+    const events = ['click', 'keydown', 'touchend']
     const stop = () => events.forEach((e) => window.removeEventListener(e, start, true))
     const start = (e) => {
       // Some keys (Escape, for one) do not unlock sound: wait for one that does.
-      if (navigator.userActivation?.hasBeenActive === false) return
+      // A touchend that finished a scroll does not either.
+      const unlocked = navigator.userActivation?.hasBeenActive
+      if (e.type === 'touchend' ? !unlocked : unlocked === false) return
       stop()
       // A press on the switch itself is handled by the switch.
       if (!button.current?.contains(e.target)) turnOn()

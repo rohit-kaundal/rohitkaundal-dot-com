@@ -356,3 +356,59 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .eq--on > span { animation: none; }
 }
+
+/* The home journey: page text over the 3D scene, kept legible wherever the camera is. */
+.journey-ink {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 0 6px rgba(5, 7, 12, 0.9), 0 0 28px rgba(5, 7, 12, 0.9), 0 0 60px rgba(5, 7, 12, 0.8);
+}
+/* A soft pool of dark behind the words, with no visible edge. */
+.journey-ink::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -35% -18%;
+  background: radial-gradient(closest-side, rgba(5, 7, 12, 0.82), rgba(5, 7, 12, 0.6) 45%, transparent);
+}
+/* Over a brightly painted scene the whole side darkens instead. */
+@media (min-width: 1024px) {
+  .journey-bright::before {
+    inset: -60svh -9rem -60svh -50vw;
+    background: linear-gradient(to right, rgba(5, 7, 12, 0.88) 72%, transparent);
+  }
+}
+/* Phones: the text sits under the subject, on ground that darkens fully. */
+@media (max-width: 1023px) {
+  .journey-ink::before {
+    inset: -3.5rem -100vw -30svh;
+    background: linear-gradient(transparent, rgba(5, 7, 12, 0.82) 4.5rem, rgba(5, 7, 12, 0.82) 80%, transparent);
+  }
+}
+.journey-ink .bg-varuna,
+.journey-ink .bg-ember,
+.journey-ink .panel,
+.journey-ink .hearth {
+  text-shadow: none;
+}
+.journey-ink .panel {
+  background: rgba(7, 10, 17, 0.88);
+}
+.journey-ink .hearth {
+  background: rgba(15, 11, 8, 0.9);
+}
+
+/* A phone with its browser bars showing: scene and controls first, words after. */
+@media (max-width: 1023px) and (max-height: 760px) {
+  .journey-play {
+    padding-bottom: 5svh;
+  }
+  .journey-play .journey-ink {
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-play .journey-pitch {
+    order: 1;
+    margin: 1.25rem 0 0;
+  }
+}
