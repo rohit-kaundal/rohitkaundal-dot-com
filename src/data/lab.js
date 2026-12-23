@@ -53,10 +53,10 @@ export const entries = [
     date: '2026-12-11',
     category: 'games',
     kind: 'shipped',
-    title: 'Thela Hustle is out on itch.io',
+    title: 'Thela Hustle is out',
     body: 'A hypercasual browser game about Raju, a street hawker with seven days to pay back the moneylender. Weighing and bargaining mini-games, monkey thieves, upgrades, a story in Hinglish or English. Free to play on phone or desktop.',
-    href: 'https://aifortess.itch.io/thela-hustle',
-    linkLabel: 'Play it on itch.io',
+    href: 'https://aifortess.link/thelahustle',
+    linkLabel: 'Play it',
   },
   {
     date: '2026-12-11',

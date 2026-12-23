@@ -369,18 +369,12 @@ const Games = () => (
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 px-6 py-3 bg-ember text-ash-void font-medium hover:bg-ember-bright transition-colors duration-200"
               >
-                Play free on itch.io
+                Play now
                 <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-              </a>
-              <a href="#thela-trailer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
-                Watch the trailer <span aria-hidden="true">▶</span>
-              </a>
-              <a href={thelaHustle.about} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ember-bright hover:text-bone transition-colors duration-200">
-                About the game <span aria-hidden="true">↗</span>
               </a>
             </div>
           </Reveal>
-          <Reveal id="thela-trailer" className="lg:col-span-7 scroll-mt-24" delay={0.08}>
+          <Reveal className="lg:col-span-7" delay={0.08}>
             <figure className="hearth p-2">
               <video
                 className="w-full aspect-video bg-black"
